@@ -248,8 +248,7 @@
       "ds.genH": "Rechtsgültige Erklärung nach revDSG erstellen",
       "ds.gen1": "Da die rechtliche Bewertung von deiner konkreten Nutzung, dem Hosting und allfälligen künftigen Drittanbietern abhängt, diese Website nicht blind als fertige Datenschutzerklärung verwenden. Nutze einen seriösen Schweizer Generator und prüfe die Resultate: <a href=\"https://www.swissanwalt.ch/\" target=\"_blank\" rel=\"noopener\">SwissAnwalt</a> · <a href=\"https://privacybee.com/\" target=\"_blank\" rel=\"noopener\">PrivacyBee</a> · <a href=\"https://www.edoeb.admin.ch/\" target=\"_blank\" rel=\"noopener\">EDÖB</a>.",
       "ds.httpsH": "Sicherheit (HTTPS) & Barrierefreiheit",
-      "ds.https1": "Bei Veröffentlichung ist HTTPS zwingend zu aktivieren (SSL-Zertifikat beim Webhoster) – insbesondere dann, wenn später ein Kontaktformular oder Datenübertragung hinzukommt. Diese Seite ist ausserdem ohne externe Skripte, mit Tastaturbedienung, ARIA-Labels und reduzierter Bewegung (<code>prefers-reduced-motion</code>) umgesetzt.",
-      "ds.rightsH": "Rechte & Urheberrecht",
+      "ds.https1": "Diese Website wird über HTTPS bereitgestellt. Dadurch wird die Verbindung zwischen deinem Browser und der Website während der Übertragung geschützt.",
       "ds.rights1": "Auskunft, Berichtigung und Löschung personenbezogener Daten richten sich nach dem anwendbaren Recht (revDSG / DSGVO) und sind an die im Impressum genannte Adresse zu stellen. Texte und Gestaltung dieser Website wurden für das Bambu-Projekt erstellt; Three.js steht unter der MIT-Lizenz. Keine Bilder aus externen Bildersuchen, keine Marken von Mojang/Microsoft.",
 
       "legal.privacyBadge": "Keine Cookies · Kein Tracking · Lokale Schriften"
