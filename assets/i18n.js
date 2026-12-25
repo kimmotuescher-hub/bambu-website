@@ -482,7 +482,7 @@
       "ds.title": "Privacy – Bambu Website",
       "ds.kicker": "TRANSPARENCY ABOUT THIS WEBSITE",
       "ds.h1": "Privacy",
-      "ds.intro": "This page factually describes which technical data occurs when using <strong>this static website</strong>. It is <em>not</em> a ready-made legally valid privacy policy under the revised Swiss Data Protection Act (revDSG) – for that, use the Swiss generators linked below and adapt the details to your actual hosting setup.",
+      "ds.intro": "This privacy notice explains which data is processed when visiting the Bambu website, hosted through Cloudflare Workers.",
       "ds.techH": "What this website technically does",
       "ds.tech1": "<strong>No cookies</strong> – neither session nor tracking cookies are set.",
       "ds.tech2": "<strong>No tracking & no analytics</strong> – no Google Analytics, no Meta Pixel, no ad networks, no embedded YouTube/Maps content.",
