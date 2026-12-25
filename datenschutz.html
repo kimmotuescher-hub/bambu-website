@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datenschutzerklärung – Bambu Website</title>
+  <meta name="description" content="Technische Datenschutz-Transparenz zur statischen Bambu-Website: keine Cookies, kein Tracking, lokale Schriften, plus Hinweise zum revDSG-Generator.">
+  <meta name="theme-color" content="#080e0b">
+  <link rel="icon" type="image/png" href="assets/bambu.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+    <div class="grid-floor"></div>
+    <div class="motes" id="motes"></div>
+  </div>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" data-i18n-aria-label="nav.home">
+        <img src="assets/bambu.png" alt="Bambu Panda Icon" width="38" height="38">
+        <span>Bambu<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="nav-links" data-i18n-aria-label="nav.aria">
+        <a href="index.html#features" data-i18n="nav.features">Features</a>
+        <a href="index.html#tiere" data-i18n="nav.animals">Die Tiere</a>
+        <a href="index.html#werkzeuge" data-i18n="nav.tools">Werkzeuge</a>
+        <a href="impressum.html" data-i18n="legal.impressum">Impressum</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" data-i18n-aria-label="lang.aria">
+          <button type="button" data-lang="de" aria-pressed="true">DE</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="index.html#download" class="btn btn-sm btn-primary" data-i18n="nav.downloadShort">Herunterladen ↓</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-page">
+    <div class="wrap">
+      <a class="legal-back" href="index.html" data-i18n="legal.back">← Zurück zur Website</a>
+      <div class="legal-head reveal visible">
+        <span class="kicker" data-i18n="ds.kicker">TRANSPARENZ ZUR DIESER WEBSITE</span>
+        <h1 data-i18n="ds.h1">Datenschutz</h1>
+        <p data-i18n-html="ds.intro">Diese Seite beschreibt sachlich, welche technischen Daten bei der Nutzung <strong>dieser statischen Website</strong> anfallen. Sie ist <em>keine</em> fertige juristische Datenschutzerklärung nach revDSG – dafür bitte die unten verlinkten Schweizer Generatoren nutzen und die Angaben an dein konkretes Hosting anpassen.</p>
+        <div class="privacy-badge"><span>✓</span> <span data-i18n="legal.privacyBadge">Keine Cookies · Kein Tracking · Lokale Schriften</span></div>
+      </div>
+
+      <div class="legal-card reveal visible" data-page-title="ds.title">
+        <section>
+          <h2 data-i18n="ds.techH">Was diese Website technisch tut</h2>
+          <ul>
+            <li data-i18n-html="ds.tech1"><strong>Keine Cookies</strong> – es werden weder Session- noch Tracking-Cookies gesetzt.</li>
+            <li data-i18n-html="ds.tech2"><strong>Kein Tracking &amp; kein Analytics</strong> – kein Google Analytics, kein Meta-Pixel, keine Werbenetzwerke, keine eingebetteten YouTube-/Maps-Inhalte.</li>
+            <li data-i18n-html="ds.tech3"><strong>Keine externen Schriftarten</strong> – es werden ausschliesslich lokal installierte Systemschriften (Segoe UI / Aptos / System-UI) verwendet; es findet kein Abruf von Google Fonts oder ähnlichen Diensten statt.</li>
+            <li data-i18n-html="ds.tech4"><strong>Kein Kontaktformular, keine Datenbank, keine Nutzerkonten</strong> – die Spracheinstellung (DE/EN) wird nur lokal im Browser via <code>localStorage</code> gespeichert.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 data-i18n="ds.hostH">Technisch notwendige Daten &amp; Hosting</h2>
+          <p data-i18n-html="ds.host1">Beim Aufruf über einen Webserver übermittelt dein Browser aus technischen Gründen die IP-Adresse, den Zeitpunkt, die angeforderte Datei und den User-Agent. Diese Daten werden vom Hosting-Provider verarbeitet. Bei Öffnen der Datei direkt vom eigenen Rechner (<code>file://</code>) verlässt keine Anfrage den Computer; der Installer wird als lokale Datei geladen.</p>
+          <div class="legal-fields">
+            <div class="legal-field"><span data-i18n="ds.hostPhLabel">Bitte ergänzen (Hosting-Provider, Serverstandort, allfällige Drittlandübertragung)</span><strong data-i18n="ds.hostPh">[HOSTING-PROVIDER EINTRAGEN · SERVERSTANDORT CH / EU / AUSLAND · ZWECK &amp; SPEICHERDAUER]</strong></div>
+          </div>
+          <p data-i18n="ds.host2" style="margin-top:14px">Werden Daten ins Ausland (z. B. in die USA) übertragen, ist das in der rechtsgültigen Erklärung ausdrücklich zu nennen. Ebenso sind Auftragsverarbeiter, Server-Logfiles und Aufbewahrungsfristen konkret zu benennen.</p>
+        </section>
+
+        <section>
+          <h2 data-i18n="ds.appH">Die heruntergeladene Bambu-App (getrennt von der Website)</h2>
+          <ul>
+            <li data-i18n-html="ds.app1">Chatverlauf, Notizen, Aufgaben und Einstellungen werden ausschliesslich lokal in <code>%APPDATA%\Bambu</code> gespeichert.</li>
+            <li data-i18n-html="ds.app2">Die optionale KI läuft über dein eigenes Ollama (<code>gemma3:4b</code>) auf deinem PC – ohne Cloud-KI.</li>
+            <li data-i18n-html="ds.app3">Optionales Wetter: nur gerundete Koordinaten an <code>open-meteo.com</code> (übertragen ins Ausland möglich; löschen der Koordinaten schaltet es aus).</li>
+            <li data-i18n="ds.app4">Keine Tastaturüberwachung, kein Auslesen von Dateien im Hintergrund, keine heimlichen Screenshots; alle Sinne einzeln abschaltbar. Bildschirm-Verständnis ist standardmässig AUS.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 data-i18n="ds.genH">Rechtsgültige Erklärung nach revDSG erstellen</h2>
+          <p data-i18n-html="ds.gen1">Da die rechtliche Bewertung von deiner konkreten Nutzung, dem Hosting und allfälligen künftigen Drittanbietern abhängt, diese Website nicht blind als fertige Datenschutzerklärung verwenden. Nutze einen seriösen Schweizer Generator und prüfe die Resultate: <a href="https://www.swissanwalt.ch/" target="_blank" rel="noopener">SwissAnwalt</a> · <a href="https://privacybee.com/" target="_blank" rel="noopener">PrivacyBee</a> · <a href="https://www.edoeb.admin.ch/" target="_blank" rel="noopener">EDÖB</a>.</p>
+          <p class="callout" data-i18n="legal.notice">Hinweis: Diese Angaben dienen der technischen Information und sind keine Rechtsberatung.</p>
+        </section>
+
+        <section>
+          <h2 data-i18n="ds.httpsH">Sicherheit (HTTPS) &amp; Barrierefreiheit</h2>
+          <p data-i18n-html="ds.https1">Bei Veröffentlichung ist HTTPS zwingend zu aktivieren (SSL-Zertifikat beim Webhoster) – insbesondere dann, wenn später ein Kontaktformular oder Datenübertragung hinzukommt. Diese Seite ist ausserdem ohne externe Skripte, mit Tastaturbedienung, ARIA-Labels und reduzierter Bewegung (<code>prefers-reduced-motion</code>) umgesetzt.</p>
+        </section>
+
+        <section>
+          <h2 data-i18n="ds.rightsH">Rechte &amp; Urheberrecht</h2>
+          <p data-i18n-html="ds.rights1">Auskunft, Berichtigung und Löschung personenbezogener Daten richten sich nach dem anwendbaren Recht (revDSG / DSGVO) und sind an die im Impressum genannte Adresse zu stellen. Texte und Gestaltung dieser Website wurden für das Bambu-Projekt erstellt; Three.js steht unter der MIT-Lizenz. Keine Bilder aus externen Bildersuchen, keine Marken von Mojang/Microsoft.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img src="assets/bambu.png" alt="" width="28" height="28"> <strong>Bambu</strong> <span data-i18n="footer.tagline">· dein blocky 3D-Desktop-Begleiter</span></div>
+      <nav class="footer-legal" aria-label="Legal">
+        <a href="impressum.html" data-i18n="legal.impressum">Impressum</a>
+        <a href="datenschutz.html" data-i18n="legal.privacy">Datenschutz</a>
+      </nav>
+    </div>
+    <div class="wrap footer-bottom">
+      <p data-i18n-html="footer.fanmade">Fan-made, Minecraft-<em>style</em> Projekt · nicht mit Mojang oder Microsoft verbunden. Mit ♥ für deinen Desktop gebaut.</p>
+      <p class="footer-privacy-badge" data-i18n="legal.privacyBadge">Keine Cookies · Kein Tracking · Lokale Schriften</p>
+    </div>
+  </footer>
+
+  <script src="assets/i18n.js"></script>
+</body>
+</html>
