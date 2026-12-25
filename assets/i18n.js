@@ -28,7 +28,7 @@
       "hero.lead": "Bambu läuft nebenbei über deine Fenster, tanzt im Takt deiner Musik, schaut mit dir Filme und Spiele, erinnert dich an Termine – und chatet mit einer <strong>lokalen KI</strong>, die nichts an Clouds schickt.",
       "hero.ctaDownload": "Bambu herunterladen ↓",
       "hero.ctaExplore": "Alles ansehen →",
-      "hero.badge1": "✓ 100 % lokal & kostenlos",
+      "hero.badge1": "✓ Lokale KI & kostenlos",
       "hero.badge2": "✓ Kein Konto nötig",
       "hero.badge3": "✓ 9 Tiere · 12 Sprachen",
 
@@ -280,7 +280,7 @@
       "hero.lead": "Bambu hangs out over your windows, dances to the beat of your music, watches movies and games with you, reminds you of appointments – and chats with a <strong>local AI</strong> that sends nothing to the cloud.",
       "hero.ctaDownload": "Download Bambu ↓",
       "hero.ctaExplore": "See everything →",
-      "hero.badge1": "✓ 100% local & free",
+      "hero.badge1": "✓ Local AI & free",
       "hero.badge2": "✓ No account needed",
       "hero.badge3": "✓ 9 animals · 12 languages",
 
