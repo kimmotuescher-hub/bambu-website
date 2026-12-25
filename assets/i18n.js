@@ -257,8 +257,7 @@
     en: {
       "page.title": "Bambu – Your blocky 3D Desktop Companion",
       "page.desc": "Bambu is a tiny 3D companion for your Windows desktop: dances to your music, reacts to games and weather, chats with local AI and handles everyday tasks – completely local.",
-      "page.og.desc": "Dances to your music, reacts to games and weather, gets things done and chats with local AI – 100% local for Windows.",
-
+      "page.og.desc": "Bambu is your 3D desktop companion for Windows, featuring local AI, music reactions, gaming features and optional weather data.",
       "nav.aria": "Main navigation",
       "nav.features": "Features",
       "nav.animals": "The Animals",
