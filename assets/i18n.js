@@ -500,7 +500,7 @@
       "ds.genH": "Create a legally valid policy under revDSG",
       "ds.gen1": "Because the legal assessment depends on your specific use, hosting and any future third-party services, do not use this page blindly as a finished privacy policy. Use a reputable Swiss generator and review the results: <a href=\"https://www.swissanwalt.ch/\" target=\"_blank\" rel=\"noopener\">SwissAnwalt</a> · <a href=\"https://privacybee.com/\" target=\"_blank\" rel=\"noopener\">PrivacyBee</a> · <a href=\"https://www.edoeb.admin.ch/\" target=\"_blank\" rel=\"noopener\">FDPIC</a>.",
       "ds.httpsH": "Security (HTTPS) & accessibility",
-      "ds.https1": "When published, HTTPS must be enabled (SSL certificate from your host) – especially if a contact form or data transfer is added later. This page also runs without external scripts, with keyboard navigation, ARIA labels and reduced-motion support (<code>prefers-reduced-motion</code>).",
+      "ds.https1": "This website is served over HTTPS. This protects the connection between your browser and the website while data is being transmitted.",
       "ds.rightsH": "Rights & copyright",
       "ds.rights1": "Access, correction and deletion of personal data follow applicable law (revDSG / GDPR) and are directed to the address in the legal notice. Texts and design of this site were created for the Bambu project; Three.js is under the MIT license. No images from external image searches, no Mojang/Microsoft trademarks.",
 
