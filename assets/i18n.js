@@ -146,7 +146,7 @@
       "p1.li3": "Aktives Fenster: nur die <em>Art</em> des Programms (Spiel, Video, Musik …), nicht der Titel",
       "p1.li4": "Zwischenablage nur auf expliziten Wunsch",
       "p2.title": "Optional & einstellbar",
-      "p2.li1": "Wetter: nur gerundete Koordinaten an open-meteo.com (lat/lon löschen = aus)",
+      "p2.li1": "Wetter: Du gibst deinen Ort manuell ein. Bambu verwendet diese Ortsangabe für die Wetterabfrage über open-meteo.com. Kein GPS- oder Gerätestandort.",
       "p2.li2": "Bildschirm verstehen: <strong>standardmäßig AUS</strong>, nie bei Passwort-/Bankfenstern, nichts wird gespeichert",
       "p2.li3": "Alle Sinne einzeln per Rechtsklick abschaltbar",
       "p3.title": "Was garantiert nicht passiert",
