@@ -203,7 +203,7 @@
       "impressum.h1": "Impressum",
       "impressum.intro": "Angaben zur verantwortlichen Person des kostenlosen Bambu-Hobbyprojekts.",
       "impressum.s1": "Verantwortliche Person / Anbieter",
-      "impressum.nameLabel": "Verantwortlich Person",
+      "impressum.nameLabel": "Verantwortliche Person",
       "impressum.namePh": "[VOLLSTÄNDIGER NAME / FIRMENNAME EINTRAGEN]",
       "impressum.addrLabel": "Postadresse",
       "impressum.addrPh": "[STRASSE UND HAUSNUMMER, PLZ ORT, SCHWEIZ]",
