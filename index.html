@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bambu – Dein blocky 3D-Desktop-Begleiter</title>
+  <meta name="description" content="Bambu ist ein kleiner 3D-Begleiter für deinen Windows-Desktop: tanzt zu deiner Musik, reagiert auf Spiele und Wetter, chatet mit lokaler KI und erledigt Alltagsaufgaben – komplett lokal.">
+  <meta name="theme-color" content="#080e0b">
+  <meta property="og:title" content="Bambu – Dein blocky 3D-Desktop-Begleiter">
+  <meta property="og:description" content="Tanzt zu deiner Musik, reagiert auf Spiele und Wetter, erledigt Aufgaben und chatet mit lokaler KI – 100 % lokal für Windows.">
+  <meta property="og:image" content="assets/bambu.png">
+  <link rel="icon" type="image/png" href="assets/bambu.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+    <div class="grid-floor"></div>
+    <div class="motes" id="motes"></div>
+  </div>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" data-i18n-aria-label="nav.home">
+        <img src="assets/bambu.png" alt="Bambu Panda Icon" width="38" height="38">
+        <span>Bambu<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="nav-links" data-i18n-aria-label="nav.aria">
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#tiere" data-i18n="nav.animals">Die Tiere</a>
+        <a href="#werkzeuge" data-i18n="nav.tools">Werkzeuge</a>
+        <a href="#sicherheit" data-i18n="nav.privacy">Privatsphäre</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" data-i18n-aria-label="lang.aria">
+          <button type="button" data-lang="de" aria-pressed="true">DE</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <span class="version-pill">v1.1.0</span>
+        <a href="#download" class="btn btn-sm btn-primary" data-i18n="nav.downloadShort">Herunterladen ↓</a>
+        <button class="menu-toggle" id="menuToggle" data-i18n-aria-label="nav.menuOpen" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#tiere" data-i18n="nav.animals">Die Tiere</a>
+      <a href="#werkzeuge" data-i18n="nav.tools">Werkzeuge</a>
+      <a href="#sicherheit" data-i18n="nav.privacy">Privatsphäre</a>
+      <a href="impressum.html" data-i18n="legal.impressum">Impressum</a>
+      <a href="datenschutz.html" data-i18n="legal.privacy">Datenschutz</a>
+      <a href="#download" data-i18n="nav.downloadShort">Herunterladen ↓</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="pulse-dot"></span> <span data-i18n="hero.eyebrow">DEIN DESKTOP, ABER LEBENDIG · WINDOWS 10/11</span></div>
+          <h1><span data-i18n="hero.h1a">Ein kleiner Panda.</span><br><span class="gradient-text" data-i18n="hero.h1b">Ein ganzer Charakter</span><br><span data-i18n="hero.h1c">auf deinem Desktop.</span></h1>
+          <p class="lead" data-i18n-html="hero.lead">Bambu läuft nebenbei über deine Fenster, tanzt im Takt deiner Musik, schaut mit dir Filme und Spiele, erinnert dich an Termine – und chatet mit einer <strong>lokalen KI</strong>, die nichts an Clouds schickt.</p>
+          <div class="hero-cta">
+            <a href="#download" class="btn btn-primary btn-lg" data-i18n="hero.ctaDownload">Bambu herunterladen ↓</a>
+            <a href="#features" class="btn btn-ghost btn-lg" data-i18n="hero.ctaExplore">Alles ansehen →</a>
+          </div>
+          <ul class="hero-badges">
+            <li data-i18n="hero.badge1">✓ 100 % lokal &amp; kostenlos</li>
+            <li data-i18n="hero.badge2">✓ Kein Konto nötig</li>
+            <li data-i18n="hero.badge3">✓ 9 Tiere · 12 Sprachen</li>
+          </ul>
+        </div>
+
+        <div class="hero-stage reveal" id="heroStage">
+          <div class="stage-window">
+            <div class="stage-titlebar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span data-i18n="stage.title">Bambu – Desktop</span>
+              <span class="stage-live"><span class="pulse-dot"></span> <span data-i18n="stage.live">LIVE · ORIGINAL-3D-MODELL</span></span>
+            </div>
+            <div class="stage-body">
+              <div class="stage-beam" aria-hidden="true"></div>
+              <canvas id="bambuCanvas" data-i18n-aria-label="stage.canvasAria" aria-label="Animiertes 3D-Modell von Bambu, dem blockigen Panda"></canvas>
+
+              <div class="float-card float-music" id="musicCard">
+                <div class="mini-icon">♪</div>
+                <div>
+                  <small data-i18n="stage.nowPlaying">Jetzt läuft</small>
+                  <strong id="songTitle" data-i18n="stage.song">Bambu Groove</strong>
+                  <div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+              </div>
+
+              <div class="float-card float-chat" id="chatCard">
+                <img src="assets/bambu.png" alt="" width="26" height="26">
+                <span id="bambuSpeech" data-i18n="stage.speechIdle">Hey! Klick mich mal an 🐼</span>
+              </div>
+
+              <div class="float-card float-weather">
+                <span class="weather-icon">☀️</span>
+                <div><small data-i18n="stage.weather">Wetter</small><strong data-i18n="stage.weatherValue">21° · sonnig</strong></div>
+              </div>
+            </div>
+            <div class="stage-dock" role="group" data-i18n-aria-label="stage.dockAria">
+              <button type="button" data-action="pet" class="dock-btn" data-i18n="stage.pet">✋ Streicheln</button>
+              <button type="button" data-action="dance" class="dock-btn" data-i18n="stage.dance">🎵 Tanzen</button>
+              <button type="button" data-action="feed" class="dock-btn" data-i18n="stage.feed">🎋 Bambus</button>
+              <button type="button" data-action="sleep" class="dock-btn" data-i18n="stage.sleep">💤 Schlafen</button>
+            </div>
+          </div>
+          <div class="stage-hint" data-i18n="stage.hint">Tipp: Auf Bambu klicken zum Streicheln · Ziehen zum Drehen</div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="stat-strip reveal">
+          <div class="stat"><strong>9</strong><span data-i18n="stat.animals">einzigartige Tiere</span></div>
+          <div class="stat"><strong>12</strong><span data-i18n="stat.languages">Sprachen</span></div>
+          <div class="stat"><strong>100 %</strong><span data-i18n="stat.ai">lokale KI</span></div>
+          <div class="stat"><strong>0 €</strong><span data-i18n="stat.price">für immer</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="features.kicker">WAS BAMBU KANN</span>
+          <h2><span data-i18n="features.h2a">Mehr als ein Screen-Saver.</span><br><span class="muted" data-i18n="features.h2b">Ein echter Mitbewohner.</span></h2>
+          <p data-i18n="features.sub">Alles passiert neben deinen Fenstern – unaufdringlich, verspielt und erstaunlich nützlich.</p>
+        </div>
+
+        <div class="bento">
+          <article class="card card-wide reveal">
+            <div class="card-icon green">🧠</div>
+            <h3 data-i18n="f1.title">Lokale KI zum Quatschen</h3>
+            <p data-i18n-html="f1.desc">Bambu nutzt <strong>Ollama</strong> mit <code>gemma3:4b</code> direkt auf deinem PC. Er kennt Datum, Uhrzeit, Jahreszeit und dein Wetter, antwortet live und bricht auf „Stopp“ sofort ab. Ohne Ollama läuft er trotzdem: spazieren, tanzen und Werkzeuge funktionieren weiter.</p>
+            <div class="tag-row"><span data-i18n="f1.tag1">Keine Cloud</span><span data-i18n="f1.tag2">Kein Account</span><span data-i18n="f1.tag3">Chatverlauf lokal</span></div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon amber">🎵</div>
+            <h3 data-i18n="f2.title">Musik-Tanz</h3>
+            <p data-i18n="f2.desc">Bambu hört dein System-Audio und tanzt im Takt: ruhig schwingen, Pop-Party, Techno-Rave, Rock-Headbangen. Bei Spotify oder YouTube erscheint der Songtitel als Sprechblase – und bei Werbung reagiert er… leicht genervt.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon blue">👀</div>
+            <h3 data-i18n="f3.title">Sinne &amp; Reaktionen</h3>
+            <p data-i18n="f3.desc">Er merkt, ob du spielst, codest, einen Videocall hast oder der Akku leer wird. In Minecraft (Java) reagiert er auf Tode und Erfolge, bei Videocalls versteckt er sich höflich. Alles einzeln abschaltbar.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon pink">🎭</div>
+            <h3 data-i18n="f4.title">Echte Gefühle</h3>
+            <p data-i18n="f4.desc">Genervt, gelangweilt, verliebt, nervös, facepalm, WOW oder Sieges-Pirouette mit Pokal. Bambu hat mehr Mimik als mancher Kollege im Büro.</p>
+          </article>
+
+          <article class="card card-wide reveal">
+            <div class="card-icon amber">🍂</div>
+            <h3 data-i18n="f5.title">Tageszeit, Jahreszeit &amp; Wetter</h3>
+            <p data-i18n-html="f5.desc">Morgens die Kaffeetasse, ab 21 Uhr die Schlafmütze, im Dezember die Weihnachtsmütze. Kalt? Schal und Schneeflocken. Regen? Regenmantel. Frühling? Blume und Blütenblätter. Dazu Wetter von Open-Meteo und eigene Grüße zu Silvester, Samichlaus &amp; Neujahr.</p>
+            <div class="tag-row"><span data-i18n="f5.tag1">Open-Meteo</span><span data-i18n="f5.tag2">nur gerundete Koordinaten</span><span data-i18n="f5.tag3">jederzeit abschaltbar</span></div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon green">🖱️</div>
+            <h3 data-i18n="f6.title">Einfach zu bedienen</h3>
+            <p data-i18n-html="f6.desc"><strong>Doppelklick</strong> = Chat · <strong>Rechtsklick</strong> = Menü · <strong>Ziehen</strong> = hochheben · <strong>Strg+Alt+P</strong> = Chat von überall · <strong>Strg+Alt+B</strong> = Chat mit Bildschirm-Screenshot.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon blue">🌍</div>
+            <h3 data-i18n="f7.title">12 Sprachen</h3>
+            <p data-i18n="f7.desc">Deutsch, English, Français, Español, Italiano, Português, Nederlands, Polski, Türkçe, Русский, 日本語 und 中文 – einfach per Rechtsklick umstellen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIERE -->
+    <section class="section section-alt" id="tiere">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="animals.kicker">DEIN BEGLEITER, DEINE WAHL</span>
+          <h2><span data-i18n="animals.h2a">9 Tiere.</span> <span class="muted" data-i18n="animals.h2b">9 Persönlichkeiten.</span></h2>
+          <p data-i18n="animals.sub">Jedes hat ein eigenes 3D-Modell im Original-Stil, einen eigenen Charakter im Chat, eigenes Futter, Tempo, Schlafbedürfnis und einen eigenen Chatverlauf. Klicke ein Tier an und sieh es dir live in 3D an!</p>
+        </div>
+
+        <div class="animal-layout">
+          <div class="animal-grid" id="animalGrid" role="tablist" data-i18n-aria-label="animals.gridAria"></div>
+          <div class="animal-detail reveal">
+            <div class="animal-viewer">
+              <canvas id="animal3dCanvas" data-i18n-aria-label="animals.viewerAria" aria-label="Animiertes 3D-Modell des ausgewählten Tieres"></canvas>
+              <span class="viewer-badge"><span class="pulse-dot"></span> <span data-i18n="animals.spectator">3D-Vorschau · Originalmodell</span></span>
+            </div>
+            <div id="animalDetail" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WERKZEUGE -->
+    <section class="section" id="werkzeuge">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="tools.kicker">NÜTZLICH NEBENBEI</span>
+          <h2><span data-i18n="tools.h2a">Ein Chat,</span> <span class="muted" data-i18n="tools.h2b">der wirklich was erledigt.</span></h2>
+          <p data-i18n="tools.sub">Einfach im Chat schreiben – feste, sichere Aktionen statt freier Systembefehle. Klicke auf einen Befehl für eine Demo-Antwort:</p>
+        </div>
+
+        <div class="terminal reveal">
+          <div class="terminal-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span>bambu@desktop — chat</span>
+            <span class="demo-badge" data-i18n="tools.badge">INTERAKTIVE DEMO</span>
+          </div>
+          <div class="terminal-log" id="terminalLog">
+            <div class="line sys" data-i18n="tools.sysLine">Bambu ist bereit. Tipp: „was kannst du?“ oder wähle unten einen Befehl.</div>
+          </div>
+          <div class="terminal-suggestions" id="terminalSuggestions"></div>
+        </div>
+
+        <div class="tool-grid" id="toolGrid"></div>
+      </div>
+    </section>
+
+    <!-- SICHERHEIT -->
+    <section class="section section-alt" id="sicherheit">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="privacy.kicker">DEIN PC BLEIBT DEIN PC</span>
+          <h2><span data-i18n="privacy.h2a">Spaß ohne</span> <span class="muted" data-i18n="privacy.h2b">Überwachung.</span></h2>
+        </div>
+        <div class="privacy-grid">
+          <div class="privacy-card good reveal">
+            <div class="privacy-mark">✓</div>
+            <h3 data-i18n="p1.title">Was lokal bleibt</h3>
+            <ul>
+              <li data-i18n-html="p1.li1">Chatverlauf, Notizen, Aufgaben und Einstellungen in <code>%APPDATA%\Bambu</code></li>
+              <li data-i18n="p1.li2">KI-Antworten über dein eigenes Ollama</li>
+              <li data-i18n-html="p1.li3">Aktives Fenster: nur die <em>Art</em> des Programms (Spiel, Video, Musik …), nicht der Titel</li>
+              <li data-i18n="p1.li4">Zwischenablage nur auf expliziten Wunsch</li>
+            </ul>
+          </div>
+          <div class="privacy-card neutral reveal">
+            <div class="privacy-mark">⚙</div>
+            <h3 data-i18n="p2.title">Optional &amp; einstellbar</h3>
+            <ul>
+              <li data-i18n="p2.li1">Wetter: nur gerundete Koordinaten an open-meteo.com (lat/lon löschen = aus)</li>
+              <li data-i18n-html="p2.li2">Bildschirm verstehen: <strong>standardmäßig AUS</strong>, nie bei Passwort-/Bankfenstern, nichts wird gespeichert</li>
+              <li data-i18n="p2.li3">Alle Sinne einzeln per Rechtsklick abschaltbar</li>
+            </ul>
+          </div>
+          <div class="privacy-card bad reveal">
+            <div class="privacy-mark">✕</div>
+            <h3 data-i18n="p3.title">Was garantiert nicht passiert</h3>
+            <ul>
+              <li data-i18n="p3.li1">Keine Tastatur-Überwachung</li>
+              <li data-i18n="p3.li2">Kein Auslesen von Dateien oder Zwischenablage im Hintergrund</li>
+              <li data-i18n="p3.li3">Keine heimlichen Screenshots</li>
+              <li data-i18n="p3.li4">Keine Daten an Werbenetzwerke oder Cloud-KIs</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="requirements reveal">
+          <div>
+            <h3 data-i18n="req.title">Systemanforderungen</h3>
+            <p data-i18n-html="req.desc"><strong>Windows 10/11</strong> · kostenlos · für die KI: <a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a> + <code>ollama pull gemma3:4b</code> (~3 GB). Ohne Ollama läuft Bambu trotzdem.</p>
+          </div>
+          <div class="req-note" data-i18n="req.note">Hinweis: Der Installer ist nicht codesigniert – Windows SmartScreen kann beim ersten Start warnen („Weitere Informationen“ → „Trotzdem ausführen“).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="section download-section" id="download">
+      <div class="wrap">
+        <div class="download-card reveal">
+          <div class="download-glow"></div>
+          <div class="download-copy">
+            <span class="kicker" data-i18n="download.kicker">BEREIT FÜR DEINEN DESKTOP?</span>
+            <h2 data-i18n="download.h2">Hol dir Bambu.</h2>
+            <p data-i18n="download.desc">Ein Klick, ein Installer, ein neuer Mitbewohner. Nach der Installation legt Bambu selbst einen Desktop-Knopf mit Panda-Symbol an.</p>
+            <div class="download-meta">
+              <span class="meta-chip" data-i18n="download.metaWin">⊞ Windows 10 / 11</span>
+              <span class="meta-chip" data-i18n="download.metaVer">v1.1.0</span>
+              <span class="meta-chip" id="fileSizeChip" data-i18n="download.metaSize">75,7 MB · Setup (.exe)</span>
+            </div>
+            <div class="download-actions">
+              <a class="btn btn-primary btn-xl" id="downloadBtn" href="downloads/Bambu%20Setup%201.1.0.exe" download>
+                <span data-i18n="download.btn">↓ Bambu herunterladen</span>
+              </a>
+              <a class="btn btn-ghost btn-xl" href="#install" data-i18n="download.help">Installationshilfe</a>
+            </div>
+            <p class="download-sub" id="downloadStatus" data-i18n="download.statusDirect">Direkt-Download (.exe) · kostenlos · kein Account · lokal</p>
+          </div>
+          <div class="download-visual">
+            <img src="assets/bambu.png" alt="Bambu Logo" class="hero-logo">
+            <div class="orbit orbit-1"></div>
+            <div class="orbit orbit-2"></div>
+            <span class="orbit-label">v1.1.0</span>
+          </div>
+        </div>
+
+        <div class="install-steps" id="install">
+          <div class="step reveal"><span class="step-num">01</span><h3 data-i18n="download.step1h">Installer herunterladen &amp; starten</h3><p data-i18n-html="download.step1p">Die <code>.exe</code> ausführen und das Installationsverzeichnis wählen. Desktop- und Startmenü-Knopf werden automatisch erstellt.</p></div>
+          <div class="step reveal"><span class="step-num">02</span><h3 data-i18n="download.step2h">(Optional) Ollama einrichten</h3><p data-i18n-html="download.step2p">Für den Chat: Ollama installieren und im Terminal <code>ollama pull gemma3:4b</code> ausführen. Danach ist der KI-Punkt im Chat grün.</p></div>
+          <div class="step reveal"><span class="step-num">03</span><h3 data-i18n="download.step3h">Los geht's</h3><p data-i18n-html="download.step3p">Desktop-Knopf doppelklicken → Chat. Rechtsklick auf Bambu → Menü für Tiere, Sinne, Tanz und Sprache. <code>Strg+Alt+P</code> öffnet den Chat von überall.</p></div>
+        </div>
+
+        <div class="code-box reveal">
+          <div class="code-head">
+            <span data-i18n="code.head">Lieber aus dem Quellcode starten?</span>
+            <button class="copy-btn" id="copyBtn" data-copy="ollama pull gemma3:4b" data-i18n="code.copy">Befehl kopieren</button>
+          </div>
+          <pre><code><span class="c-muted" data-i18n="code.c1"># KI-Modell (optional)</span>
+ollama pull gemma3:4b
+
+<span class="c-muted" data-i18n="code.c2"># Bambu direkt starten (im Bambu-Ordner)</span>
+start.bat
+
+<span class="c-muted" data-i18n="code.c3"># Eigener Installer mit Node.js</span>
+build-installer.bat</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img src="assets/bambu.png" alt="" width="28" height="28"> <strong>Bambu</strong> <span data-i18n="footer.tagline">· dein blocky 3D-Desktop-Begleiter</span></div>
+      <nav class="footer-legal" aria-label="Legal">
+        <a href="impressum.html" data-i18n="legal.impressum">Impressum</a>
+        <a href="datenschutz.html" data-i18n="legal.privacy">Datenschutz</a>
+      </nav>
+    </div>
+    <div class="wrap footer-bottom">
+      <p data-i18n-html="footer.fanmade">Fan-made, Minecraft-<em>style</em> Projekt · nicht mit Mojang oder Microsoft verbunden. Mit ♥ für deinen Desktop gebaut.</p>
+      <p class="footer-privacy-badge" data-i18n="legal.privacyBadge">Keine Cookies · Kein Tracking · Lokale Schriften</p>
+    </div>
+  </footer>
+
+  <!-- Modal for missing installer -->
+  <div class="modal" id="installerModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" data-i18n-aria-label="modal.closeAria">✕</button>
+      <div class="modal-icon">📦</div>
+      <h3 id="modalTitle" data-i18n="modal.title">Installer liegt noch nicht bereit</h3>
+      <p data-i18n-html="modal.desc">Die Download-Datei fehlt im Ordner <code>downloads/</code>. So bekommst du sie:</p>
+      <ol>
+        <li data-i18n-html="modal.li1"><code>C:\Bambu\build-installer.bat</code> ausführen (Node.js erforderlich)</li>
+        <li data-i18n-html="modal.li2">Die fertige <code>.exe</code> aus <code>C:\Bambu\dist\</code> in <code>bambu-website\downloads\</code> legen</li>
+        <li data-i18n="modal.li3">Dann lädt dieser Button sie direkt herunter</li>
+      </ol>
+      <p class="modal-hint" data-i18n-html="modal.hint">Alternativ: <code>C:\Bambu\start.bat</code> startet Bambu sofort.</p>
+    </div>
+  </div>
+
+  <script src="assets/three.min.js"></script>
+  <script src="assets/bambu3d.js"></script>
+  <script src="assets/i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
