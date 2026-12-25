@@ -64,7 +64,9 @@
       "features.sub": "Alles passiert neben deinen Fenstern – unaufdringlich, verspielt und erstaunlich nützlich.",
       "f1.title": "Lokale KI zum Quatschen",
       "f1.desc": "Bambu nutzt <strong>Ollama</strong> mit <code>gemma3:4b</code> direkt auf deinem PC. Er kennt Datum, Uhrzeit, Jahreszeit und dein Wetter, antwortet live und bricht auf „Stopp“ sofort ab. Ohne Ollama läuft er trotzdem: spazieren, tanzen und Werkzeuge funktionieren weiter.",
-      "f1.tag1": "Lokale KI"
+      "f1.tag1": "Lokale KI",
+      "f1.tag2": "Kein Account",
+      "f1.tag3": "Chatverlauf lokal",
       "f2.title": "Musik-Tanz",
       "f2.desc": "Bambu hört dein System-Audio und tanzt im Takt: ruhig schwingen, Pop-Party, Techno-Rave, Rock-Headbangen. Bei Spotify oder YouTube erscheint der Songtitel als Sprechblase – und bei Werbung reagiert er… leicht genervt.",
       "f3.title": "Sinne & Reaktionen",
@@ -315,7 +317,9 @@
       "features.sub": "Everything happens beside your windows – unobtrusive, playful and surprisingly useful.",
       "f1.title": "Local AI to chat with",
       "f1.desc": "Bambu uses <strong>Ollama</strong> with <code>gemma3:4b</code> right on your PC. It knows the date, time, season and your weather, replies live and stops immediately on “Stop”. Without Ollama it still runs: strolling, dancing and tools keep working.",
-      "f1.tag1": "Local AI"      
+      "f1.tag1": "Local AI",
+      "f1.tag2": "No account",
+      "f1.tag3": "Chat history local",      
       "f2.title": "Music dancing",
       "f2.desc": "Bambu listens to your system audio and dances to the beat: gentle sway, pop party, techno rave, rock headbanging. With Spotify or YouTube the song title appears in a speech bubble – and on ads he reacts… slightly annoyed.",
       "f3.title": "Senses & reactions",
