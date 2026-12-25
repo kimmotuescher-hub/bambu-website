@@ -398,7 +398,7 @@
       "p1.li3": "Active window: only the <em>category</em> of the app (game, video, music …), never the title",
       "p1.li4": "Clipboard only when you explicitly ask",
       "p2.title": "Optional & configurable",
-      "p2.li1": "Weather: rounded coordinates only to open-meteo.com (clear lat/lon to disable)",
+      "p2.li1": "Weather: You enter your location manually. Bambu uses this location to request weather data from open-meteo.com. No GPS or device location is accessed.",
       "p2.li2": "Screen understanding: <strong>OFF by default</strong>, never on password/banking windows, nothing stored",
       "p2.li3": "Every sense can be turned off individually via right-click",
       "p3.title": "What definitely never happens",
