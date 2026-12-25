@@ -210,46 +210,26 @@ let heroViewer = null, animalViewer = null, selectedAnimal = 0;
   document.addEventListener("bambu:lang", rebuild);
 })();
 
-/* ---------- Download-Button & Installer-Prüfung ---------- */
+/* ---------- Download-Button ---------- */
 (function downloadLogic() {
   const btn = document.getElementById("downloadBtn");
-  const modal = document.getElementById("installerModal");
-  const close = document.getElementById("modalClose");
   const status = document.getElementById("downloadStatus");
   const sizeChip = document.getElementById("fileSizeChip");
+
   if (!btn) return;
 
-  const link = "downloads/" + encodeURIComponent(INSTALLER_FILE);
+  const link = "https://github.com/kimmotuescher-hub/bambu-website/releases/download/v1.1.0/Bambu.Setup.1.1.0.exe";
+
   btn.href = link;
-  btn.setAttribute("download", INSTALLER_FILE);
+  btn.removeAttribute("download");
 
-  close?.addEventListener("click", () => { modal.hidden = true; });
-  modal?.addEventListener("click", (e) => { if (e.target === modal) modal.hidden = true; });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal) modal.hidden = true; });
-
-  let missing = false;
   function setStatus() {
-    if (!status) return;
-    status.textContent = t(missing ? "download.statusMissing" : location.protocol.startsWith("http") ? "download.statusHttp" : "download.statusDirect");
+    if (status) status.textContent = t("download.statusHttp");
     if (sizeChip) sizeChip.textContent = t("download.metaSize");
   }
-  document.addEventListener("bambu:lang", setStatus);
 
-  // Wenn über HTTP(S) geöffnet: prüfen, ob die Datei wirklich existiert
-  if (location.protocol === "http:" || location.protocol === "https:") {
-    fetch(link, { method: "HEAD" }).then((res) => {
-      if (!res.ok) throw new Error("missing");
-      const len = res.headers.get("content-length");
-      if (len) window.__bambuSize = (Number(len) / 1048576).toFixed(1);
-      setStatus();
-    }).catch(() => {
-      missing = true;
-      btn.removeAttribute("download");
-      btn.addEventListener("click", (e) => { e.preventDefault(); if (modal) modal.hidden = false; });
-      setStatus();
-    });
-  }
   setStatus();
+  document.addEventListener("bambu:lang", setStatus);
 })();
 
 /* ---------- Copy-Button ---------- */
