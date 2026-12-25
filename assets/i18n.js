@@ -5,8 +5,7 @@
     de: {
       "page.title": "Bambu – Dein blocky 3D-Desktop-Begleiter",
       "page.desc": "Bambu ist ein kleiner 3D-Begleiter für deinen Windows-Desktop: tanzt zu deiner Musik, reagiert auf Spiele und Wetter, chatet mit lokaler KI und erledigt Alltagsaufgaben – komplett lokal.",
-      "page.og.desc": "Tanzt zu deiner Musik, reagiert auf Spiele und Wetter, erledigt Aufgaben und chatet mit lokaler KI – 100 % lokal für Windows.",
-
+      "page.og.desc": "Bambu ist dein 3D-Desktop-Begleiter für Windows. Mit lokaler KI, Musikreaktionen, Spielefunktionen und optionalen Wetterdaten.",
       "nav.aria": "Hauptnavigation",
       "nav.features": "Features",
       "nav.animals": "Die Tiere",
